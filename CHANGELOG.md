@@ -1,5 +1,9 @@
 # Changelog
 
+# [4.0.0](https://github.com/commenthol/date-holidays-parser/3.7.0..4.0.0) (2026-11-29)
+
+- feat!: add calendar plugin support [#f4eaa5c](https://github.com/commenthol/date-holidays-parser/f4eaa5c558ce0defc23297c9ee2002210cdac6b3)
+
 ## [3.7.0](https://github.com/commenthol/date-holidays-parser/3.6.0..3.7.0) (2026-11-08)
 
 - chore: update calendar dependencies and typings [#95044ee](https://github.com/commenthol/date-holidays-parser/95044eebd4390902631c90ca233125a52680ae3b)
