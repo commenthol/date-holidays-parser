@@ -146,6 +146,7 @@ a list or a single holiday object which consists of:
 - {Date} end - end date of holiday
 - {String} name - name of holiday using `language` (if available)
 - {String} type - type of holiday `public|bank|school|optional|observance`
+- {String} rule - (optional) rule which the holiday is based on
 - {Boolean} substitute - (optional) if true holiday substitutes another holiday`
 - {String} note - (optional) note`
 

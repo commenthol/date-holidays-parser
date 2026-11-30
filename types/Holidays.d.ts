@@ -87,6 +87,7 @@ export declare class Holidays {
      * {Date} end - end date of holiday
      * {String} name - name of holiday using `language` (if available)
      * {String} type - type of holiday `public|bank|school|observance`
+     * {String} rule - rule which the holiday is based on
      * ```
      */
     isHoliday(date?: Date | string): Holiday[] | false;

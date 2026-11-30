@@ -65,6 +65,13 @@ describe('#Holidays', function () {
       assert.strictEqual(res.DE, 'Deutschland')
     })
 
+    it('for the rule of a holiday', function () {
+      const hd = new Holidays(fixtures.holidays, 'de')
+      const res = hd.isHoliday(localDate('2016-12-25 12:00'))
+      assert.ok(res)
+      assert.strictEqual(res[0].rule, '12-25')
+    })
+
     it('for states of a country', function () {
       const hd = new Holidays(fixtures.holidays)
       const res = hd.getStates('de')
@@ -226,7 +233,8 @@ describe('#Holidays', function () {
           start: localDate('2011-06-22 00:00'),
           end: localDate('2011-06-23 00:00'),
           name: '06-22',
-          type: 'public'
+          type: 'public',
+          rule: '06-22'
         }
       ]
       assert.ok(res)
@@ -244,7 +252,8 @@ describe('#Holidays', function () {
           start: localDate('2011-06-22 00:00'),
           end: localDate('2011-06-23 00:00'),
           name: 'someones birthday',
-          type: 'public'
+          type: 'public',
+          rule: '06-22'
         }
       ]
       assert.ok(res)

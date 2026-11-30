@@ -15,7 +15,8 @@ describe('#issue-set-unset-rule', function () {
         end: new Date('2025-01-01T03:00:00.000Z'),
         name: '12-31',
         start: new Date('2024-12-31T03:00:00.000Z'),
-        type: 'public'
+        type: 'public',
+        rule: '12-31'
       }
     ])
   })
