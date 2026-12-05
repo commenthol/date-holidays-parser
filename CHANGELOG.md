@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.0.1](https://github.com/commenthol/date-holidays-parser/4.0.0..4.0.1) (2026-12-05)
+
+- fix(types): declare Data helpers as static methods
+[#684bbb9](https://github.com/commenthol/date-holidays-parser/684bbb9096bb1cb62a919a41b7e3150a48c4f9bc)
+- fix: include the rule in isHoliday() results
+[#75e715b](https://github.com/commenthol/date-holidays-parser/75e715bdee48bd9494f9cadd760c069331bb830b)
+
 # [4.0.0](https://github.com/commenthol/date-holidays-parser/3.7.0..4.0.0) (2026-11-29)
 
 - feat!: add calendar plugin support [#f4eaa5c](https://github.com/commenthol/date-holidays-parser/f4eaa5c558ce0defc23297c9ee2002210cdac6b3)
