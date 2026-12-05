@@ -37,14 +37,16 @@ describe('#issue-164', function () {
         start: new Date('2020-05-30T22:00:00.000Z'),
         end: new Date('2020-05-31T22:00:00.000Z'),
         name: 'observance',
-        type: 'observance'
+        type: 'observance',
+        rule: 'sunday before 06-01'
       },
       {
         date: '2020-05-31 00:00:00',
         start: new Date('2020-05-30T22:00:00.000Z'),
         end: new Date('2020-05-31T22:00:00.000Z'),
         name: 'public',
-        type: 'public'
+        type: 'public',
+        rule: 'easter 49'
       }
     ])
   })
@@ -57,7 +59,8 @@ describe('#issue-164', function () {
         start: new Date('2019-06-08T22:00:00.000Z'),
         end: new Date('2019-06-09T22:00:00.000Z'),
         name: 'public',
-        type: 'public'
+        type: 'public',
+        rule: 'easter 49'
       }
     ])
   })

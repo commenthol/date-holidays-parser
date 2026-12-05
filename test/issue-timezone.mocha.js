@@ -48,7 +48,8 @@ describe('#issue-timezone', function () {
       start: new Date('2016-12-31T13:00:00.000Z'),
       end: new Date('2017-01-01T13:00:00.000Z'),
       name: 'New Year',
-      type: 'public'
+      type: 'public',
+      rule: '01-01 and if saturday,sunday then next monday'
     })
   })
 
@@ -61,7 +62,8 @@ describe('#issue-timezone', function () {
       start: new Date('2016-12-30T13:00:00.000Z'),
       end: new Date('2016-12-31T13:00:00.000Z'),
       name: 'New Years Eve',
-      type: 'observance'
+      type: 'observance',
+      rule: '12-31'
     })
   })
 })

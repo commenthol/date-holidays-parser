@@ -241,6 +241,7 @@ export class Holidays {
    * {Date} end - end date of holiday
    * {String} name - name of holiday using `language` (if available)
    * {String} type - type of holiday `public|bank|school|observance`
+   * {String} rule - rule which the holiday is based on
    * ```
    */
   isHoliday(date) {
@@ -258,7 +259,7 @@ export class Holidays {
       const hd = [].concat(this._dateByRule(year, rule))
       for (const hdrule of hd) {
         if (hdrule && date >= hdrule.start && date < hdrule.end) {
-          days.push(this._translate(hdrule))
+          days.push({ ...this._translate(hdrule), rule })
         }
       }
     }
