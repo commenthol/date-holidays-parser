@@ -235,32 +235,31 @@ export default class Data {
       _.get(this.data, ['holidays', opts.country, key])
     )
   }
-}
 
-// static functions
-/**
- * split country state names if they appear in concatenated format e.g. 'at.b'
- * @param {String|Object} country
- * @param {String} [state]
- * @param {String} [region]
- * @return {Object}
- */
-Data.splitName = function (country, state, region) {
-  if (typeof country === 'object' && country.country) {
-    return toUpperCase(country)
-  } else if (typeof country === 'string') {
-    const a = country.split(/[.-]/)
-    const o = {
-      country: a.shift(),
-      state: a.shift() || state,
-      region: a.shift() || region
+  /**
+   * split country state names if they appear in concatenated format e.g. 'at.b'
+   * @param {String|Object} country
+   * @param {String} [state]
+   * @param {String} [region]
+   * @return {Object}
+   */
+  static splitName(country, state, region) {
+    if (typeof country === 'object' && country.country) {
+      return toUpperCase(country)
+    } else if (typeof country === 'string') {
+      const a = country.split(/[.-]/)
+      const o = {
+        country: a.shift(),
+        state: a.shift() || state,
+        region: a.shift() || region
+      }
+      return toUpperCase(o)
     }
-    return toUpperCase(o)
   }
-}
 
-Data.majorLang = function (lang) {
-  return (lang || '').split(/-/)[0]
+  static majorLang(lang) {
+    return (lang || '').split(/-/)[0]
+  }
 }
 
 /**

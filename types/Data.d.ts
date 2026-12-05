@@ -83,16 +83,13 @@ export default class Data {
      * @return {Object} return object
      */
     private _getValue;
-}
-/**
- * Handler for holiday data provided in the Json file
- * @class
- * @param {Object} [data]
- * @param {Object|String} [country]
- * @param {String} [state]
- * @param {String} [region]
- */
-export default namespace Data {
-    var splitName: (country: string | any, state?: string, region?: string) => any;
-    var majorLang: (lang: any) => any;
+    /**
+     * split country state names if they appear in concatenated format e.g. 'at.b'
+     * @param {String|Object} country
+     * @param {String} [state]
+     * @param {String} [region]
+     * @return {Object}
+     */
+    static splitName(country: string | any, state?: string, region?: string): any;
+    static majorLang(lang: any): any;
 }
