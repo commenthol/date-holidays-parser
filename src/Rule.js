@@ -277,7 +277,7 @@ export default class Rule {
           }
         } else if (rule.every !== undefined && rule.since !== undefined) {
           const tmp = (date.year - rule.since) % rule.every
-          if (tmp === 0) {
+          if (tmp === 0 && date.year >= rule.since) {
             return date
           }
         }

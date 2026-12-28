@@ -1416,6 +1416,13 @@ describe('#DateFn', function () {
       assert.deepStrictEqual(fixResult(res), exp)
     })
 
+    it('12-01 every 6 years since 1934 for years before 1934', function () {
+      const fn = new DateFn('12-01 every 6 years since 1934')
+      assert.strictEqual(fn.inYear(1928).get().length, 0)
+      assert.strictEqual(fn.inYear(1922).get().length, 0)
+      assert.strictEqual(fn.inYear(1934).get().length, 1)
+    })
+
     it('12-01 every 6 years since 1934 for 2011', function () {
       const fn = new DateFn('12-01 every 6 years since 1934')
       const res = fn.inYear(2011).get()
