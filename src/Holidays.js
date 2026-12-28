@@ -252,11 +252,16 @@ export class Holidays {
       this.__timezone,
       this.__calendarContext.timezoneAdapter
     )
-    const year = d.year
+    const { year, month } = d
+    // a holiday is listed in the year of its date, but its start or end may
+    // reach into the neighbouring year
+    const years = [year]
+    if (month === 1) years.unshift(year - 1)
+    if (month === 12) years.push(year + 1)
     const rules = Object.keys(this.holidays)
     const days = []
     for (const rule of rules) {
-      const hd = [].concat(this._dateByRule(year, rule))
+      const hd = years.flatMap((y) => this._dateByRule(y, rule))
       for (const hdrule of hd) {
         if (hdrule && date >= hdrule.start && date < hdrule.end) {
           days.push({ ...this._translate(hdrule), rule })
