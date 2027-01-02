@@ -57,6 +57,25 @@ describe('#Holidays', function () {
     })
   })
 
+  describe('isHoliday at the turn of the year', function () {
+    it('finds a holiday which started in the previous year', function () {
+      const hd = new Holidays({ holidays: {} })
+      hd.setHoliday('12-31 P2D', 'two days')
+      const res = hd.isHoliday(localDate('2025-01-01 12:00'))
+      assert.ok(res)
+      assert.strictEqual(res[0].date, '2024-12-31 00:00:00')
+    })
+
+    it('finds a holiday of the next year which already started', function () {
+      const hd = new Holidays({ holidays: {} })
+      // 1 Ramadan 1485 is on 2063-01-01 and starts on the evening before
+      hd.setHoliday('1 Ramadan', 'Ramadan')
+      const res = hd.isHoliday(localDate('2062-12-31 20:00'))
+      assert.ok(res)
+      assert.strictEqual(res[0].date.slice(0, 10), '2063-01-01')
+    })
+  })
+
   describe('can query', function () {
     it('for countries', function () {
       const hd = new Holidays(fixtures.holidays)
